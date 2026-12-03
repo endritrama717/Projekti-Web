@@ -106,16 +106,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-        showMessage(
-            "Regjistrimi u krye me sukses! Po kaloni te Login...",
-            "success"
-        );
+        
+localStorage.setItem("autosallonCurrentUser", JSON.stringify({
+    firstName,
+    lastName,
+    email
+}));
 
-        registerForm.reset();
+showMessage(
+    "Regjistrimi u krye me sukses! Po kaloni në Home...",
+    "success"
+);
 
-        setTimeout(function () {
-            window.location.href = "login.html";
-        }, 1800);
+registerForm.reset();
+
+setTimeout(function () {
+    window.location.href = "Home.html";
+}, 1800);
+
 
     });
 
