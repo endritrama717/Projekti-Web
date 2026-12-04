@@ -1,5 +1,5 @@
 
-// SHOW / HIDE PASSWORD
+
 
 const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
@@ -17,7 +17,7 @@ togglePassword.addEventListener("click", function () {
 });
 
 
-// LOGIN FORM
+
 
 const loginForm = document.getElementById("loginForm");
 
@@ -33,6 +33,6 @@ loginForm.addEventListener("submit", function (event) {
         return;
     }
 
-    alert("Formulari u plotësua me sukses!");
+    window.location.href = "home.html";
 
 });
