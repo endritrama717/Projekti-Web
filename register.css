@@ -1,7 +1,5 @@
 
-/* ==============================
-   REGISTER PAGE
-============================== */
+
 
 .register-page {
     min-height: 85vh;
@@ -23,7 +21,6 @@
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
 }
 
-/* IMAGE SIDE */
 
 .register-image {
     flex: 1;
@@ -31,7 +28,7 @@
     display: flex;
     align-items: center;
     padding: 45px;
-    background: url("Home.jpg") center/cover no-repeat;
+    background: url("RegisterBackground.png") center/cover no-repeat;
 }
 
 .register-image-overlay {
@@ -67,7 +64,6 @@
     max-width: 380px;
 }
 
-/* FORM SIDE */
 
 .register-form-section {
     flex: 1;
@@ -92,7 +88,6 @@
     font-size: 14px;
 }
 
-/* FORM */
 
 .register-form {
     display: flex;
@@ -138,7 +133,6 @@
     box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
 }
 
-/* PASSWORD */
 
 .password-field {
     display: flex;
@@ -160,7 +154,6 @@
     cursor: pointer;
 }
 
-/* TERMS */
 
 .register-terms {
     display: flex;
@@ -177,7 +170,6 @@
     height: 15px;
 }
 
-/* MESSAGE */
 
 .register-message {
     display: none;
@@ -195,7 +187,6 @@
     color: #e63946;
 }
 
-/* BUTTON */
 
 .register-btn {
     width: 100%;
@@ -205,8 +196,6 @@
     font-size: 15px;
     margin-top: 3px;
 }
-
-/* DIVIDER */
 
 .register-divider {
     display: flex;
@@ -225,7 +214,6 @@
     background: #ddd;
 }
 
-/* LOGIN LINK */
 
 .login-text {
     text-align: center;
@@ -242,8 +230,6 @@
 .login-text a:hover {
     text-decoration: underline;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 850px) {
 
