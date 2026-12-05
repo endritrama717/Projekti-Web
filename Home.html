@@ -107,26 +107,102 @@
 
             <form class="search-box" id="searchForm">
 
-                <div class="search-field">
-                    <label for="carSearch">Marka ose modeli</label>
-                    <input
-                        type="text"
-                        id="carSearch"
-                        placeholder="p.sh. BMW, Golf, Audi..."
-                    >
-                </div>
+                
+<div class="search-field">
 
-                <div class="search-field">
-                    <label for="priceSearch">Çmimi maksimal</label>
-                    <select id="priceSearch">
-                        <option value="">Çdo çmim</option>
-                        <option value="5000">5,000 €</option>
-                        <option value="10000">10,000 €</option>
-                        <option value="15000">15,000 €</option>
-                        <option value="25000">25,000 €</option>
-                        <option value="50000">50,000 €</option>
-                    </select>
-                </div>
+    <label for="carSearch">Marka e veturës</label>
+
+    <select id="carSearch">
+
+        <option value="">Të gjitha markat</option>
+
+        <optgroup label="Markat më të njohura">
+
+            <option value="Audi">Audi</option>
+            <option value="BMW">BMW</option>
+            <option value="Bugatti">Bugatti</option>
+            <option value="Ferrari">Ferrari</option>
+            <option value="Lamborghini">Lamborghini</option>
+            <option value="Mercedes-Benz">Mercedes-Benz</option>
+            <option value="Porsche">Porsche</option>
+            <option value="Range Rover">Range Rover</option>
+            <option value="Rolls-Royce">Rolls-Royce</option>
+            <option value="Volkswagen">Volkswagen</option>
+
+        </optgroup>
+
+        <optgroup label="Markat e tjera">
+
+            <option value="Alpina">Alpina</option>
+            <option value="Audi">Audi</option>
+            <option value="Bentley">Bentley</option>
+            <option value="BMW">BMW</option>
+            <option value="Bugatti">Bugatti</option>
+            <option value="Cadillac">Cadillac</option>
+            <option value="Dodge">Dodge</option>
+            <option value="Ferrari">Ferrari</option>
+            <option value="Fiat">Fiat</option>
+            <option value="Ford">Ford</option>
+            <option value="Honda">Honda</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="Jaguar">Jaguar</option>
+            <option value="Jeep">Jeep</option>
+            <option value="Kia">Kia</option>
+            <option value="Lamborghini">Lamborghini</option>
+            <option value="Land Rover">Land Rover</option>
+            <option value="Maserati">Maserati</option>
+            <option value="McLaren">McLaren</option>
+            <option value="Mercedes-Benz">Mercedes-Benz</option>
+            <option value="Pagani">Pagani</option>
+            <option value="Peugeot">Peugeot</option>
+            <option value="Porsche">Porsche</option>
+            <option value="Range Rover">Range Rover</option>
+            <option value="Renault">Renault</option>
+            <option value="Rolls-Royce">Rolls-Royce</option>
+            <option value="Suzuki">Suzuki</option>
+            <option value="Tesla">Tesla</option>
+            <option value="Volkswagen">Volkswagen</option>
+            <option value="Volvo">Volvo</option>
+
+        </optgroup>
+
+    </select>
+
+</div>
+
+
+                
+
+
+<div class="search-field">
+    <label for="priceDisplay">Çmimi maksimal (€)</label>
+
+    <div class="price-wrapper">
+
+        <input
+            type="text"
+            id="priceDisplay"
+            inputmode="numeric"
+            placeholder="Shkruaj çmimin"
+            oninput="formatPrice(this)"
+        >
+
+        <input type="hidden" id="priceSearch">
+
+        <div class="price-arrows">
+            <button type="button" onclick="changePrice(1)">
+                ▲
+            </button>
+
+            <button type="button" onclick="changePrice(-1)">
+                ▼
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
 
                 <div class="search-field">
                     <label for="fuelSearch">Karburanti</label>
@@ -138,6 +214,61 @@
                         <option value="Electric">Electric</option>
                     </select>
                 </div>
+
+<div class="search-field">
+    <label for="yearSearch">Viti i prodhimit</label>
+    <select id="yearSearch">
+        <option value="">Të gjitha vitet</option>
+        <option value="2026">2026</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+        <option value="2020">2020</option>
+        <option value="2019">2019</option>
+        <option value="2018">2018</option>
+        <option value="2017">2017</option>
+        <option value="2016">2016</option>
+        <option value="2015">2015</option>
+        <option value="2014">2014</option>
+        <option value="2013">2013</option>
+        <option value="2012">2012</option>
+        <option value="2011">2011</option>
+        <option value="2010">2010</option>
+        <option value="2009">2009</option>
+        <option value="2008">2008</option>
+        <option value="2007">2007</option>
+        <option value="2006">2006</option>
+        <option value="2005">2005</option>
+        <option value="2004">2004</option>
+        <option value="2003">2003</option>
+        <option value="2002">2002</option>
+        <option value="2001">2001</option>
+        <option value="2000">2000</option>
+    </select>
+</div>
+
+<div class="search-field">
+    <label for="kmSearch">Kilometrat e kaluara</label>
+    <select id="kmSearch">
+        <option value="">Të gjitha</option>
+        <option value="10000">10,000 km</option>
+        <option value="25000">25,000 km</option>
+        <option value="50000">50,000 km</option>
+        <option value="75000">75,000 km</option>
+        <option value="100000">100,000 km</option>
+        <option value="125000">125,000 km</option>
+        <option value="150000">150,000 km</option>
+        <option value="175000">175,000 km</option>
+        <option value="200000">200,000 km</option>
+        <option value="250000">250,000 km</option>
+        <option value="300000">300,000 km</option>
+        <option value="400000">400,000 km</option>
+        <option value="500000">500,000 km</option>
+    </select>
+</div>
+
 
                 <button type="submit" class="btn btn-primary search-btn">
                    Kërko
@@ -388,6 +519,52 @@
     <script src="js/main.js"></script>
     <script src="js/slider.js"></script>
     <script src="js/account.js"></script>
+
+<script>
+    function formatPrice(input) {
+        let value = input.value.replace(/\D/g, "");
+
+        document.getElementById("priceSearch").value = value;
+
+        input.value = value
+            ? Number(value).toLocaleString("en-US")
+            : "";
+    }
+
+    function changePrice(direction) {
+        let input = document.getElementById("priceDisplay");
+        let price = Number(input.value.replace(/\D/g, ""));
+        let step;
+
+        if (direction === 1) {
+            if (price === 0) {
+                step = 1000;
+            } else if (price < 5000) {
+                step = 500;
+            } else if (price < 50000) {
+                step = 5000;
+            } else {
+                step = 10000;
+            }
+        } else {
+            if (price <= 1000) {
+                step = 1000;
+            } else if (price <= 5000) {
+                step = 500;
+            } else if (price <= 50000) {
+                step = 5000;
+            } else {
+                step = 10000;
+            }
+        }
+
+        price = Math.max(0, price + direction * step);
+
+        input.value = price;
+        formatPrice(input);
+    }
+</script>
+
 
 </body>
 </html>
