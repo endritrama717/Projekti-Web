@@ -971,5 +971,35 @@ button {
     padding-right: 40px;
 }
 
+#searchForm {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    align-items: end;
+}
+
+#searchForm .search-field {
+    min-width: 0;
+    width: 100%;
+}
+
+#searchForm .search-btn {
+    width: 100%;
+    min-height: 45px;
+}
+
+@media (max-width: 950px) {
+    #searchForm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    #searchForm {
+        grid-template-columns: 1fr;
+    }
+}
+
+
 
 
