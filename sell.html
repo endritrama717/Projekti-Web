@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shite Veturën | AutoSallon</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sell.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="Home.html" class="logo">
+                <span class="logo-icon">EH</span>
+                Auto<span>Sallon</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="cars.html">Veturat</a></li>
+                <li><a href="sell.html" class="active">Shite Veturën</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html" class="register-link">Register</a></li>
+            </ul>
+
+            <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Hap menynë">
+                ☰
+            </button>
+
+        </nav>
+    </header>
+
+
+    <main class="sell-page container">
+
+        <div class="sell-heading">
+
+            <span class="section-label">Publiko ofertën tënde</span>
+
+            <h1>Shite <span>veturën tënde.</span></h1>
+
+            <p>
+                Plotëso të dhënat e veturës dhe publiko
+                ofertën tënde në AutoSallon.
+            </p>
+
+        </div>
+
+
+        <form id="sellForm" class="sell-form">
+
+            <h2>Të dhënat e veturës</h2>
+
+            <div class="sell-grid">
+
+                <div class="sell-field">
+                    <label for="brand">Marka e veturës</label>
+
+                    <select id="brand" required>
+                        <option value="">Zgjedh markën</option>
+                    </select>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="model">Modeli i veturës</label>
+
+                    <select id="model" required disabled>
+                        <option value="">Zgjedh modelin</option>
+                    </select>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="title">Emërtimi i plotë</label>
+
+                    <input type="text" id="title"
+                        placeholder="p.sh. Mercedes-Benz E220 AMG"
+                        required>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="year">Viti i prodhimit</label>
+
+                    <select id="year" required>
+                        <option value="">Zgjedh vitin</option>
+                    </select>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="km">Kilometrat e kaluara</label>
+
+                    <input type="number" id="km"
+                        placeholder="p.sh. 150000"
+                        min="0" required>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="price">Çmimi (€)</label>
+
+                    <input type="number" id="price"
+                        placeholder="p.sh. 25000"
+                        min="1" required>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="engine">Motorri</label>
+
+                    <select id="engine" required>
+                        <option value="">Zgjedh motorin</option>
+                        <option>0.9 L</option>
+                        <option>1.0 L</option>
+                        <option>1.2 L</option>
+                        <option>1.3 L</option>
+                        <option>1.4 L</option>
+                        <option>1.5 L</option>
+                        <option>1.6 L</option>
+                        <option>1.8 L</option>
+                        <option>2.0 L</option>
+                        <option>2.2 L</option>
+                        <option>2.5 L</option>
+                        <option>2.7 L</option>
+                        <option>2.8 L</option>
+                        <option>3.0 L</option>
+                        <option>3.5 L</option>
+                        <option>4.0 L</option>
+                        <option>4.4 L</option>
+                        <option>5.0 L</option>
+                        <option>5.2 L</option>
+                        <option>6.0 L</option>
+                        <option>6.3 L</option>
+                        <option>6.5 L</option>
+                        <option>8.0 L</option>
+                        <option>Elektrik</option>
+                        <option>Tjetër</option>
+                    </select>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="power">Fuqia (HP)</label>
+
+                    <input type="number" id="power"
+                        placeholder="p.sh. 190"
+                        min="1" required>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="fuel">Karburanti</label>
+
+                    <select id="fuel" required>
+                        <option value="">Zgjedh karburantin</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Benzin">Benzin</option>
+                        <option value="Hybrid">Hybrid</option>
+                        <option value="Electric">Elektrik</option>
+                    </select>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="transmission">Transmisioni</label>
+
+                    <select id="transmission" required>
+                        <option value="">Zgjedh transmisionin</option>
+                        <option>Automatik</option>
+                        <option>Manual</option>
+                    </select>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="bodyType">Tipi i veturës</label>
+
+                    <select id="bodyType" required>
+                        <option value="">Zgjedh tipin</option>
+                        <option>Sedan</option>
+                        <option>SUV</option>
+                        <option>Hatchback</option>
+                        <option>Coupe</option>
+                        <option>Karavan</option>
+                        <option>Cabriolet</option>
+                        <option>Pickup</option>
+                        <option>Minivan</option>
+                    </select>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="color">Ngjyra</label>
+
+                    <select id="color" required>
+                        <option value="">Zgjedh ngjyrën</option>
+                        <option>E zezë</option>
+                        <option>E bardhë</option>
+                        <option>Hiri</option>
+                        <option>E argjendtë</option>
+                        <option>E kaltër</option>
+                        <option>E kuqe</option>
+                        <option>E gjelbër</option>
+                        <option>E verdhë</option>
+                        <option>Tjetër</option>
+                    </select>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="condition">Gjendja e veturës</label>
+
+                    <select id="condition" required>
+                        <option value="">Zgjedh gjendjen</option>
+                        <option>E re</option>
+                        <option>E përdorur</option>
+                        <option>E dëmtuar</option>
+                    </select>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="customs">Doganimi</label>
+
+                    <select id="customs" required>
+                        <option value="">Zgjedh statusin</option>
+                        <option>E doganuar</option>
+                        <option>Pa doganë</option>
+                    </select>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="location">Lokacioni</label>
+
+                    <input type="text" id="location"
+                        placeholder="p.sh. Podujevë"
+                        required>
+                </div>
+
+
+                <div class="sell-field">
+                    <label for="phone">Numri i telefonit</label>
+
+                    <input type="tel" id="phone"
+                        placeholder="p.sh. +383 44 000 000"
+                        required>
+                </div>
+
+            </div>
+
+
+            <h2>Përshkrimi i veturës</h2>
+
+            <div class="sell-field">
+
+                <textarea id="description" rows="6"
+                    placeholder="Shkruaj më shumë rreth veturës..."
+                    required></textarea>
+
+            </div>
+
+
+            <h2>Fotografia e veturës</h2>
+
+            <div class="sell-upload">
+
+                <label for="carImage">
+                    Zgjedh fotografinë e veturës
+                </label>
+
+                <input type="file"
+                    id="carImage"
+                    accept="image/jpeg,image/png,image/webp"
+                    required>
+
+                <img id="imagePreview"
+                    alt="Fotografia e veturës"
+                    hidden>
+
+            </div>
+
+
+            <p id="sellMessage" role="status"></p>
+
+            <button type="submit"
+                id="publishButton"
+                class="btn btn-primary publish-btn">
+
+                Publiko veturën →
+
+            </button>
+
+        </form>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="footer-bottom">
+            2026 AutoSallon. Të gjitha të drejtat e rezervuara.
+        </div>
+
+    </footer>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/account.js"></script>
+    <script src="js/sell.js"></script>
+
+</body>
+</html>
