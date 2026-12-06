@@ -27,6 +27,30 @@
                 <li><a href="register.html" class="register-link">Register</a></li>
             </ul>
 
+
+
+
+<div class="profile-menu">
+
+    <button type="button" class="profile-btn" id="profileBtn">
+        👤
+    </button>
+
+    <div class="profile-dropdown" id="profileDropdown">
+
+        <a href="settings.html">⚙️ Settings</a>
+
+        <a href="searches.html">🔍 Kërkimet e mia</a>
+
+        <a href="favorites.html">❤️ Vetura favorite</a>
+
+        <a href="my-cars.html">🚗 Vetura të mia</a>
+
+    </div>
+
+</div>
+
+
             <button class="menu-toggle" id="menuToggle" aria-label="Hap menynë">
                 
             </button>
@@ -176,14 +200,6 @@
 
         </div>
 
-        <div class="search-field">
-    <label for="variantSearch">Varianti i modelit</label>
-
-    <select id="variantSearch" name="variant" disabled>
-        <option value="">Të gjitha variantet</option>
-    </select>
-</div>
-
 
         <div class="search-field">
 
@@ -309,173 +325,7 @@
         </div>
 
 
-<dialog id="advancedFilters" class="filter-modal">
-
-    <div class="filter-modal-header">
-        <h2>Më shumë filtra</h2>
-
-        <button type="button" id="closeFilters">
-            &times;
-        </button>
-    </div>
-
-    <p class="filter-subtitle">
-        Përshtate kërkimin sipas veturës që dëshiron.
-    </p>
-
-    <div class="advanced-filters">
-
-    <div class="search-field">
-        <label for="transmissionSearch">Transmisioni</label>
-        <select id="transmissionSearch" name="transmission">
-            <option value="">Të gjitha</option>
-            <option>Automatik</option>
-            <option>Manual</option>
-        </select>
-    </div>
-
-    <div class="search-field">
-        <label for="engineSearch">Motori</label>
-        <select id="engineSearch" name="engine">
-            <option value="">Të gjitha</option>
-            <option>0.9 L</option>
-            <option>1.0 L</option>
-            <option>1.2 L</option>
-            <option>1.3 L</option>
-            <option>1.4 L</option>
-            <option>1.5 L</option>
-            <option>1.6 L</option>
-            <option>1.8 L</option>
-            <option>2.0 L</option>
-            <option>2.2 L</option>
-            <option>2.5 L</option>
-            <option>2.7 L</option>
-            <option>2.8 L</option>
-            <option>3.0 L</option>
-            <option>3.5 L</option>
-            <option>4.0 L</option>
-            <option>4.4 L</option>
-            <option>5.0 L</option>
-            <option>5.2 L</option>
-            <option>6.0 L</option>
-            <option>6.3 L</option>
-            <option>6.5 L</option>
-            <option>8.0 L</option>
-            <option>Elektrik</option>
-            <option>Tjetër</option>
-        </select>
-    </div>
-
-    <div class="search-field">
-        <label for="powerSearch">Fuqia minimale (HP)</label>
-        <input type="number" id="powerSearch"
-            name="power" min="1"
-            placeholder="p.sh. 150">
-    </div>
-
-    <div class="search-field">
-        <label for="colorSearch">Ngjyra</label>
-        <select id="colorSearch" name="color">
-            <option value="">Të gjitha</option>
-            <option>E zezë</option>
-            <option>E bardhë</option>
-            <option>Hiri</option>
-            <option>E argjendtë</option>
-            <option>E kaltër</option>
-            <option>E kuqe</option>
-            <option>E gjelbër</option>
-            <option>E verdhë</option>
-            <option>Tjetër</option>
-        </select>
-    </div>
-
-    <div class="search-field">
-        <label for="conditionSearch">Gjendja e veturës</label>
-        <select id="conditionSearch" name="condition">
-            <option value="">Të gjitha</option>
-            <option>E re</option>
-            <option>E përdorur</option>
-            <option>E dëmtuar</option>
-        </select>
-    </div>
-
-    <div class="search-field">
-        <label for="customsSearch">Doganimi</label>
-        <select id="customsSearch" name="customs">
-            <option value="">Të gjitha</option>
-            <option>E doganuar</option>
-            <option>Pa doganë</option>
-        </select>
-    </div>
-
-    <div class="search-field">
-        <label for="bodySearch">Tipi i veturës</label>
-        <select id="bodySearch" name="bodyType">
-            <option value="">Të gjitha</option>
-            <option>Sedan</option>
-            <option>SUV</option>
-            <option>Hatchback</option>
-            <option>Coupe</option>
-            <option>Karavan</option>
-            <option>Cabriolet</option>
-            <option>Pickup</option>
-            <option>Minivan</option>
-        </select>
-    </div>
-
-    <div class="search-field">
-        <label for="locationSearch">Lokacioni</label>
-        <input type="text" id="locationSearch"
-            name="location"
-            placeholder="Shkruaj qytetin">
-    </div>
-
-    </div>
-
-    <div id="extraFilterFields"></div>
-
-    <div class="filter-modal-bottom">
-
-        <button type="button" id="resetModalFilters">
-            ↶ Rivendos
-        </button>
-
-        <button type="button" id="applyFilters"
-            class="btn btn-primary">
-            Apliko filtrat
-        </button>
-
-    </div>
-
-</dialog>
-
-<div class="search-settings">
-
-    <button type="button" id="resetFilters">
-        ↶ Rivendos
-    </button>
-
-    <button type="button" id="toggleFilters"
-        aria-expanded="false"
-        aria-controls="advancedFilters">
-
-        <svg width="18" height="18" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor"
-            stroke-width="2">
-            <path d="M4 7h16M4 17h16"/>
-            <circle cx="9" cy="7" r="3" fill="#1b2432"/>
-            <circle cx="15" cy="17" r="3" fill="#1b2432"/>
-        </svg>
-
-        Më shumë filtra
-    </button>
-
-</div>
-
-
-
         <button type="submit"
-
             class="btn btn-primary search-btn">
             Kërko
         </button>
@@ -719,6 +569,9 @@
             <p>2026 AutoSallon. Të gjitha të drejtat e rezervuara.</p>
         </div>
 
+        
+
+
     </footer>
 
 
@@ -903,152 +756,31 @@ window.addEventListener("submit", function (event) {
 }, true);
 </script>
 
-<script src="js/variants.js"></script>
 
 <script>
-(() => {
+document.addEventListener("DOMContentLoaded", function () {
 
-    const brand = document.getElementById("carSearch");
-    const model = document.getElementById("modelSearch");
-    const variant = document.getElementById("variantSearch");
+    const profileBtn = document.getElementById("profileBtn");
+    const profileDropdown = document.getElementById("profileDropdown");
 
-    function updateSearchVariants() {
+    if (profileBtn && profileDropdown) {
 
-        variant.innerHTML =
-            '<option value="">Të gjitha variantet</option>';
+        profileBtn.addEventListener("click", function (event) {
+            event.stopPropagation();
 
-        const options =
-            window.carVariants[brand.value]?.[model.value] || [];
-
-        options.forEach(item => {
-
-            variant.appendChild(
-                new Option(item, item)
-            );
-
+            profileDropdown.classList.toggle("active");
         });
 
-        if (model.value) {
-            variant.appendChild(
-                new Option("Variant tjetër", "Tjetër")
-            );
-        }
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest(".profile-menu")) {
+                profileDropdown.classList.remove("active");
+            }
+        });
 
-        variant.disabled = !model.value;
     }
 
-    brand.addEventListener("change", updateSearchVariants);
-
-    model.addEventListener("change", updateSearchVariants);
-
-    updateSearchVariants();
-
-})();
+});
 </script>
-
-
-
-<script src="js/filters.js"></script>
-
-<script>
-(() => {
-
-    const form = document.getElementById("searchForm");
-
-    const modal = document.getElementById("advancedFilters");
-
-    const toggle = document.getElementById("toggleFilters");
-
-    const close = document.getElementById("closeFilters");
-
-    const apply = document.getElementById("applyFilters");
-
-    const reset = document.getElementById("resetFilters");
-
-
-    toggle.addEventListener("click", function () {
-
-        modal.showModal();
-
-        document.body.style.overflow = "hidden";
-
-        toggle.setAttribute("aria-expanded", "true");
-
-    });
-
-
-    close.addEventListener("click", function () {
-        modal.close();
-    });
-
-
-    apply.addEventListener("click", function () {
-        modal.close();
-    });
-
-
-    modal.addEventListener("close", function () {
-
-        document.body.style.overflow = "";
-
-        toggle.setAttribute("aria-expanded", "false");
-
-    });
-
-
-    modal.addEventListener("click", function (event) {
-
-        if (event.target === modal) {
-
-            const rect = modal.getBoundingClientRect();
-
-            if (
-                event.clientX < rect.left ||
-                event.clientX > rect.right ||
-                event.clientY < rect.top ||
-                event.clientY > rect.bottom
-            ) {
-                modal.close();
-            }
-
-        }
-
-    });
-
-
-    document.getElementById("resetModalFilters")
-        .addEventListener("click", function () {
-
-            modal.querySelectorAll("input, select")
-                .forEach(field => {
-
-                    if (field.type === "checkbox") {
-                        field.checked = false;
-                    } else {
-                        field.value = "";
-                    }
-
-                });
-
-        });
-
-
-    reset.addEventListener("click", function () {
-
-        form.reset();
-
-        document.getElementById("priceDisplay").value = "";
-        document.getElementById("priceSearch").value = "";
-
-        document.getElementById("carSearch")
-            .dispatchEvent(new Event("change"));
-
-    });
-
-})();
-</script>
-
-
 
 
 
