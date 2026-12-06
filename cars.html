@@ -146,19 +146,23 @@
         const defaultCars = [
 
             {
-                brand: "BMW",
-                model: "Seria 3",
-                title: "BMW 320d",
-                year: 2019,
-                km: 145000,
-                price: 18900,
-                fuel: "Diesel",
-                image: "Home.jpg"
-            },
+                
+    brand: "BMW",
+    model: "Seria 3",
+    variant: "320d",
+    title: "BMW 320d",
+    year: 2019,
+    km: 145000,
+    price: 18900,
+    fuel: "Diesel",
+    image: "Home.jpg"
+},
+            
 
             {
                 brand: "Mercedes-Benz",
                 model: "C-Class",
+                variant: "C 220",
                 title: "Mercedes-Benz C220",
                 year: 2020,
                 km: 110000,
@@ -168,26 +172,28 @@
             },
 
             {
-                brand: "Audi",
-                model: "A6",
-                title: "Audi A6",
-                year: 2018,
-                km: 160000,
-                price: 21000,
-                fuel: "Diesel",
-                image: "Audi.jpg"
-            },
+    brand: "Audi",
+    model: "A6",
+    variant: "3.0 TDI",
+    title: "Audi A6",
+    year: 2018,
+    km: 160000,
+    price: 21000,
+    fuel: "Diesel",
+    image: "Audi.jpg"
+},
 
-            {
-                brand: "Volkswagen",
-                model: "Golf",
-                title: "Volkswagen Golf 7",
-                year: 2017,
-                km: 178000,
-                price: 13700,
-                fuel: "Diesel",
-                image: "golf7.jpg"
-            }
+           {
+    brand: "Volkswagen",
+    model: "Golf",
+    variant: "2.0 TDI",
+    title: "Volkswagen Golf 7",
+    year: 2017,
+    km: 178000,
+    price: 13700,
+    fuel: "Diesel",
+    image: "golf7.jpg"
+}
 
         ];
 
@@ -220,20 +226,46 @@
 
         const brand = params.get("brand") || "";
         const model = params.get("model") || "";
+        const variant = params.get("variant") || "";
         const price = params.get("price") || "";
         const fuel = params.get("fuel") || "";
         const yearFrom = params.get("yearFrom") || "";
         const yearTo = params.get("yearTo") || "";
         const km = params.get("km") || "";
 
+        const equipmentFilters = params.getAll("equipment");
+
+const technicalKeys = [
+    "driveType",
+    "cylinders",
+    "emission",
+    "doors",
+    "seats",
+    "owners",
+    "interiorMaterial",
+    "interiorColor",
+    "sellerType"
+];
+
 
         const filteredCars = allCars.filter(car => {
 
             return (
+                
+                technicalKeys.every(key =>
+    !params.get(key) ||
+    String(car[key]) === params.get(key)
+) &&
+
+equipmentFilters.every(item =>
+    (car.equipment || []).includes(item)
+) &&
 
                 (!brand || car.brand === brand) &&
 
                 (!model || car.model === model) &&
+
+                (!variant || car.variant === variant) &&
 
                 (!price ||
                     Number(car.price) <= Number(price)) &&
@@ -246,8 +278,36 @@
                 (!yearTo ||
                     Number(car.year) <= Number(yearTo)) &&
 
-                (!km ||
-                    Number(car.km) <= Number(km))
+               
+(!km ||
+    Number(car.km) <= Number(km)) &&
+
+(!params.get("transmission") ||
+    car.transmission === params.get("transmission")) &&
+
+(!params.get("engine") ||
+    car.engine === params.get("engine")) &&
+
+(!params.get("power") ||
+    Number(car.power) >= Number(params.get("power"))) &&
+
+(!params.get("color") ||
+    car.color === params.get("color")) &&
+
+(!params.get("condition") ||
+    car.condition === params.get("condition")) &&
+
+(!params.get("customs") ||
+    car.customs === params.get("customs")) &&
+
+(!params.get("bodyType") ||
+    car.bodyType === params.get("bodyType")) &&
+
+(!params.get("location") ||
+    (car.location || "").toLowerCase().includes(
+        params.get("location").trim().toLowerCase()
+    ))
+
 
             );
 
