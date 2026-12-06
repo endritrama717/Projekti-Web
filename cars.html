@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Veturat | AutoSallon</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="Home.html" class="logo">
+                <span class="logo-icon">EH</span>
+                Auto<span>Sallon</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="cars.html" class="active">Veturat</a></li>
+                <li><a href="sell.html">Shite Veturën</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html" class="register-link">Register</a></li>
+            </ul>
+
+            <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Hap menynë">
+            </button>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <section class="featured-section container">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">AutoSallon</span>
+
+                    <h2>Veturat në <span>shitje</span></h2>
+
+                    <p id="searchResultCount" role="status"></p>
+                </div>
+
+                <a href="Home.html" class="view-all">
+                    Ndrysho kërkimin
+                </a>
+
+            </div>
+
+
+            <div class="cars-grid" id="carsGrid">
+            </div>
+
+
+            <p id="noResults" hidden style="padding: 25px 0;">
+                Nuk u gjet asnjë veturë sipas kritereve të kërkimit.
+                <a href="Home.html" class="view-all">
+                    Ndrysho kërkimin
+                </a>
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <a href="Home.html" class="logo">
+                    <span class="logo-icon">EH</span>
+                    Auto<span>Sallon</span>
+                </a>
+
+                <p>
+                    Platforma jote për shitjen dhe blerjen
+                    e veturave në Kosovë.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Links</h3>
+
+                <a href="Home.html">Home</a>
+                <a href="cars.html">Veturat</a>
+                <a href="sell.html">Shite veturën</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Account</h3>
+
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Kontakti</h3>
+
+                <p>Email: EndritHerolind@gmail.com</p>
+                <p>Lokacioni: Podujevë</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                2026 AutoSallon. Të gjitha të drejtat e rezervuara.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/account.js"></script>
+
+
+    <script>
+
+        const defaultCars = [
+
+            {
+                brand: "BMW",
+                model: "Seria 3",
+                title: "BMW 320d",
+                year: 2019,
+                km: 145000,
+                price: 18900,
+                fuel: "Diesel",
+                image: "Home.jpg"
+            },
+
+            {
+                brand: "Mercedes-Benz",
+                model: "C-Class",
+                title: "Mercedes-Benz C220",
+                year: 2020,
+                km: 110000,
+                price: 24500,
+                fuel: "Diesel",
+                image: "Benz.jpg"
+            },
+
+            {
+                brand: "Audi",
+                model: "A6",
+                title: "Audi A6",
+                year: 2018,
+                km: 160000,
+                price: 21000,
+                fuel: "Diesel",
+                image: "Audi.jpg"
+            },
+
+            {
+                brand: "Volkswagen",
+                model: "Golf",
+                title: "Volkswagen Golf 7",
+                year: 2017,
+                km: 178000,
+                price: 13700,
+                fuel: "Diesel",
+                image: "golf7.jpg"
+            }
+
+        ];
+
+
+        let publishedCars = [];
+
+        try {
+            const saved = JSON.parse(
+                localStorage.getItem("publishedCars") || "[]"
+            );
+
+            if (Array.isArray(saved)) {
+                publishedCars = saved;
+            }
+        } catch (error) {
+            console.error("Gabim gjatë leximit të veturave:", error);
+        }
+
+
+        const allCars = [
+            ...defaultCars,
+            ...publishedCars
+        ];
+
+
+        const params = new URLSearchParams(
+            window.location.search
+        );
+
+
+        const brand = params.get("brand") || "";
+        const model = params.get("model") || "";
+        const price = params.get("price") || "";
+        const fuel = params.get("fuel") || "";
+        const yearFrom = params.get("yearFrom") || "";
+        const yearTo = params.get("yearTo") || "";
+        const km = params.get("km") || "";
+
+
+        const filteredCars = allCars.filter(car => {
+
+            return (
+
+                (!brand || car.brand === brand) &&
+
+                (!model || car.model === model) &&
+
+                (!price ||
+                    Number(car.price) <= Number(price)) &&
+
+                (!fuel || car.fuel === fuel) &&
+
+                (!yearFrom ||
+                    Number(car.year) >= Number(yearFrom)) &&
+
+                (!yearTo ||
+                    Number(car.year) <= Number(yearTo)) &&
+
+                (!km ||
+                    Number(car.km) <= Number(km))
+
+            );
+
+        });
+
+
+        const carsGrid = document.getElementById("carsGrid");
+
+
+        function displayCars(cars) {
+
+            carsGrid.innerHTML = "";
+
+            cars.forEach(car => {
+
+                const article = document.createElement("article");
+
+                article.className = "car-card";
+
+                article.innerHTML = `
+
+                    <div class="car-image">
+
+                        <img alt="Vetura në shitje">
+
+                        <button class="favorite-btn"
+                            aria-label="Shto në favorite">
+                            ♡
+                        </button>
+
+                    </div>
+
+                    <div class="car-info">
+
+                        <span class="car-category"></span>
+
+                        <h3></h3>
+
+                        <div class="car-details">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="car-bottom">
+                            <strong class="car-price"></strong>
+                        </div>
+
+                    </div>
+
+                `;
+
+
+                const image = article.querySelector("img");
+
+                image.src = car.image || "Home.jpg";
+
+                image.alt = car.title ||
+                    car.brand + " " + car.model;
+
+
+                article.querySelector(".car-category").textContent =
+                    car.brand;
+
+
+                article.querySelector("h3").textContent =
+                    car.title || car.brand + " " + car.model;
+
+
+                const details = article.querySelectorAll(
+                    ".car-details span"
+                );
+
+
+                details[0].textContent = car.year;
+
+
+                details[1].textContent =
+                    Number(car.km).toLocaleString("en-US") + " km";
+
+
+                details[2].textContent = car.fuel;
+
+
+                article.querySelector(".car-price").textContent =
+                    Number(car.price).toLocaleString("en-US") + " €";
+
+
+                carsGrid.appendChild(article);
+
+            });
+
+
+            document.getElementById("searchResultCount").textContent =
+                "Veturat e gjetura: " + cars.length;
+
+
+            document.getElementById("noResults").hidden =
+                cars.length !== 0;
+
+        }
+
+
+        displayCars(filteredCars);
+
+    </script>
+
+</body>
+</html>
