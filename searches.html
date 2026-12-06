@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kërkimet e mia - AutoSallon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+        <a href="Home.html" class="logo">
+            <span class="logo-icon">EH</span>
+            Auto<span>Sallon</span>
+        </a>
+
+        <div class="profile-menu">
+            <button class="profile-btn" id="profileBtn">👤</button>
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="settings.html">⚙️ Settings</a>
+                <a href="searches.html">🔍 Kërkimet e mia</a>
+                <a href="favorites.html">❤️ Vetura favorite</a>
+                <a href="my-cars.html">🚗 Vetura të mia</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container account-page">
+
+    <h1>Kërkimet e mia</h1>
+    <p>Këtu mund t'i shikosh kërkimet e fundit për vetura.</p>
+
+    <div class="account-box">
+        <div id="searchList"></div>
+    </div>
+
+</main>
+
+<script>
+const searchList = document.getElementById("searchList");
+
+let searches = JSON.parse(localStorage.getItem("searches")) || [];
+
+function showSearches() {
+    searchList.innerHTML = "";
+
+    if (searches.length === 0) {
+        searchList.innerHTML = "<p>Nuk keni kërkime ende.</p>";
+        return;
+    }
+
+    searches.forEach((search, index) => {
+        searchList.innerHTML += `
+            <div class="account-item">
+                <span>${search}</span>
+                <button onclick="deleteSearch(${index})">Fshije</button>
+            </div>
+        `;
+    });
+}
+
+function deleteSearch(index) {
+    searches.splice(index, 1);
+    localStorage.setItem("searches", JSON.stringify(searches));
+    showSearches();
+}
+
+showSearches();
+
+document.getElementById("profileBtn").onclick = () => {
+    document.getElementById("profileDropdown").classList.toggle("active");
+};
+</script>
+
+</body>
+</html>
