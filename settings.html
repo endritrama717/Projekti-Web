@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - AutoSallon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+        <a href="Home.html" class="logo">
+            <span class="logo-icon">EH</span>
+            Auto<span>Sallon</span>
+        </a>
+        <a href="Home.html">← Kthehu në Home</a>
+    </nav>
+</header>
+
+<main class="container" style="padding:40px 0;">
+
+    <h1>⚙️ Settings</h1>
+    <p>Menaxho cilësimet e llogarisë tënde.</p>
+
+    <form id="settingsForm">
+
+        <div class="search-field">
+            <label for="fullName">Emri dhe mbiemri</label>
+            <input type="text" id="fullName"
+                   placeholder="Shkruaj emrin">
+        </div>
+
+        <div class="search-field">
+            <label for="email">Email</label>
+            <input type="email" id="email"
+                   placeholder="Email-i yt">
+        </div>
+
+        <div class="search-field">
+            <label for="phone">Numri i telefonit</label>
+            <input type="tel" id="phone"
+                   placeholder="Numri yt">
+        </div>
+
+        <div class="search-field">
+            <label for="language">Gjuha</label>
+            <select id="language">
+                <option value="sq">Shqip</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+
+        <label>
+            <input type="checkbox" id="notifications">
+            Prano njoftimet
+        </label>
+
+        <br><br>
+
+        <button type="submit" class="btn btn-primary">
+            Ruaj ndryshimet
+        </button>
+
+    </form>
+
+</main>
+
+<script>
+document.getElementById("settingsForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const settings = {
+        name: document.getElementById("fullName").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        language: document.getElementById("language").value,
+        notifications: document.getElementById("notifications").checked
+    };
+
+    localStorage.setItem("userSettings",
+        JSON.stringify(settings));
+
+    alert("Cilësimet u ruajtën!");
+
+});
+</script>
+
+</body>
+</html>
