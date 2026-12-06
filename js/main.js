@@ -7,7 +7,7 @@ const navLinks = document.querySelector(".nav-links");
 menuToggle.addEventListener("click", () => {
     navLinks.classList.toggle("show");
 
-    // Ndërrimi i ikonës së menusë
+    
     if (navLinks.classList.contains("show")) {
         menuToggle.textContent = "✕";
     } else {
@@ -28,7 +28,7 @@ searchForm.addEventListener("submit", function(event) {
     const maxPrice = document.getElementById("priceSearch").value;
     const fuel = document.getElementById("fuelSearch").value;
 
-    // Përgatitja e parametrave të kërkimit
+    
     const searchParams = new URLSearchParams();
 
     if (carName !== "") {
@@ -43,7 +43,7 @@ searchForm.addEventListener("submit", function(event) {
         searchParams.set("fuel", fuel);
     }
 
-    // Kalimi në faqen e veturave me parametrat e kërkimit
+   
     window.location.href = "cars.html?" + searchParams.toString();
 });
 
