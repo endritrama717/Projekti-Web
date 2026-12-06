@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetura favorite - AutoSallon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+        <a href="Home.html" class="logo">
+            <span class="logo-icon">EH</span>
+            Auto<span>Sallon</span>
+        </a>
+
+        <div class="profile-menu">
+            <button class="profile-btn" id="profileBtn">👤</button>
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="settings.html">⚙️ Settings</a>
+                <a href="searches.html">🔍 Kërkimet e mia</a>
+                <a href="favorites.html">❤️ Vetura favorite</a>
+                <a href="my-cars.html">🚗 Vetura të mia</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container account-page">
+
+    <h1>Vetura favorite ❤️</h1>
+    <p>Këtu ruhen veturat që i ke zgjedhur si favorite.</p>
+
+    <div id="favoriteList" class="favorite-list"></div>
+
+</main>
+
+<script>
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+const favoriteList = document.getElementById("favoriteList");
+
+function showFavorites() {
+    favoriteList.innerHTML = "";
+
+    if (favorites.length === 0) {
+        favoriteList.innerHTML = "<p>Nuk keni vetura favorite.</p>";
+        return;
+    }
+
+    favorites.forEach((car, index) => {
+        favoriteList.innerHTML += `
+            <div class="account-item">
+                <img src="${car.image}" width="120">
+                <div>
+                    <h3>${car.name}</h3>
+                    <p>${car.price}</p>
+                </div>
+                <button onclick="removeFavorite(${index})">
+                    Hiqe
+                </button>
+            </div>
+        `;
+    });
+}
+
+function removeFavorite(index) {
+    favorites.splice(index, 1);
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    showFavorites();
+}
+
+document.getElementById("profileBtn").onclick = () => {
+    document.getElementById("profileDropdown").classList.toggle("active");
+};
+
+showFavorites();
+</script>
+
+</body>
+</html>
