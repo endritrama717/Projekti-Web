@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetura të mia - AutoSallon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+        <a href="Home.html" class="logo">
+            <span class="logo-icon">EH</span>
+            Auto<span>Sallon</span>
+        </a>
+
+        <div class="profile-menu">
+            <button class="profile-btn" id="profileBtn">👤</button>
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="settings.html">⚙️ Settings</a>
+                <a href="searches.html">🔍 Kërkimet e mia</a>
+                <a href="favorites.html">❤️ Vetura favorite</a>
+                <a href="my-cars.html">🚗 Vetura të mia</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container account-page">
+
+    <h1>Vetura të mia 🚗</h1>
+    <p>Këtu mund t'i menaxhosh veturat që i ke publikuar.</p>
+
+    <a href="sell.html" class="btn btn-primary">
+        + Publiko veturë
+    </a>
+
+    <div class="account-box" id="myCarsList"></div>
+
+</main>
+
+
+<script>
+let myCars = JSON.parse(localStorage.getItem("publishedCars")) || [];
+
+const myCarsList = document.getElementById("myCarsList");
+
+function showMyCars() {
+    myCarsList.innerHTML = "";
+
+    if (myCars.length === 0) {
+        myCarsList.innerHTML = "<p>Nuk keni publikuar asnjë veturë.</p>";
+        return;
+    }
+
+    myCars.forEach((car, index) => {
+        myCarsList.innerHTML += `
+            <div class="account-item">
+
+                <img src="${car.image}"
+                     alt="${car.title}"
+                     style="width:150px; height:110px; object-fit:cover; border-radius:10px;">
+
+                <div>
+                    <h3>${car.title || car.brand + " " + car.model}</h3>
+                    <p>Çmimi: ${Number(car.price).toLocaleString("de-DE")} €</p>
+                    <p>Viti: ${car.year}</p>
+                    <p>Kilometra: ${Number(car.km).toLocaleString("de-DE")} km</p>
+                    <p>Lokacioni: ${car.location}</p>
+                </div>
+
+                <button onclick="deleteCar(${index})">
+                    Fshije
+                </button>
+
+            </div>
+        `;
+    });
+}
+
+function deleteCar(index) {
+    myCars.splice(index, 1);
+
+    localStorage.setItem(
+        "publishedCars",
+        JSON.stringify(myCars)
+    );
+
+    showMyCars();
+}
+
+document.getElementById("profileBtn").onclick = () => {
+    document.getElementById("profileDropdown").classList.toggle("active");
+};
+
+showMyCars();
+</script>
+
+
+</body>
+</html>
