@@ -47,23 +47,44 @@ searchForm.addEventListener("submit", function(event) {
     window.location.href = "cars.html?" + searchParams.toString();
 });
 
-
-
-
 const favoriteButtons = document.querySelectorAll(".favorite-btn");
 
 favoriteButtons.forEach(button => {
+    const carCard = button.closest(".car-card");
+    if (!carCard) return;
+
+    const carName = carCard.querySelector("h3")?.textContent.trim();
+
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    if (favorites.some(car => car.name === carName)) {
+        button.classList.add("favorited");
+        button.textContent = "♥";
+    }
 
     button.addEventListener("click", () => {
+        const car = {
+            name: carName,
+            image: carCard.querySelector(".car-image img")?.getAttribute("src"),
+            price: carCard.querySelector(".car-price")?.textContent.trim()
+        };
 
-        if (button.classList.contains("favorited")) {
+        let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+        const exists = favorites.some(item => item.name === car.name);
+
+        if (exists) {
+            favorites = favorites.filter(item => item.name !== car.name);
             button.classList.remove("favorited");
             button.textContent = "♡";
         } else {
+            favorites.push(car);
             button.classList.add("favorited");
             button.textContent = "♥";
         }
 
+        localStorage.setItem("favorites", JSON.stringify(favorites));
     });
-
 });
+
+
