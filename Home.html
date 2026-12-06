@@ -534,7 +534,7 @@
     <footer class="footer">
 
         <div class="container footer-content">
-
+  
             <div class="footer-brand">
                 <a href="Home.html" class="logo">
                     <span class="logo-icon">EH</span>
@@ -746,14 +746,60 @@ document.getElementById("yearToSearch").innerHTML =
 </script>
 
 <script>
+
 window.addEventListener("submit", function (event) {
+
     if (event.target.id !== "searchForm") return;
 
     event.preventDefault();
     event.stopImmediatePropagation();
 
+    
+    const formData = new FormData(event.target);
+
+    const labels = {
+        brand: "Marka",
+        model: "Modeli",
+        price: "Çmimi maksimal",
+        fuel: "Karburanti",
+        yearFrom: "Nga viti",
+        yearTo: "Deri në vitin",
+        km: "Kilometrat"
+    };
+
+    let searchDetails = [];
+
+    for (const [key, value] of formData.entries()) {
+
+        if (value.trim() !== "") {
+            searchDetails.push(
+                labels[key] + ": " + value
+            );
+        }
+    }
+
+    // Krijo tekstin e kërkimit
+    const searchText = searchDetails.length > 0
+        ? searchDetails.join(" | ")
+        : "Të gjitha veturat";
+
+    // Ruaje kërkimin
+    let searches = JSON.parse(
+        localStorage.getItem("searches")
+    ) || [];
+
+    searches.unshift(searchText);
+
+    localStorage.setItem(
+        "searches",
+        JSON.stringify(searches)
+    );
+
+    
     HTMLFormElement.prototype.submit.call(event.target);
+
 }, true);
+
 </script>
 
 
