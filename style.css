@@ -1416,3 +1416,64 @@ button {
     color: #007bff;
 }
 
+
+.account-page {
+    min-height: 70vh;
+    padding-top: 60px;
+    padding-bottom: 80px;
+}
+
+.account-page h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.account-page > p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.account-box {
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.account-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.account-item img {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.account-item button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.favorite-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+@media(max-width: 600px) {
+    .account-item {
+        flex-wrap: wrap;
+    }
+}
