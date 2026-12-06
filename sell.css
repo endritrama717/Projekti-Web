@@ -1,0 +1,167 @@
+
+.sell-page {
+    padding-top: 60px;
+    padding-bottom: 80px;
+    min-height: 85vh;
+}
+
+.sell-heading {
+    margin-bottom: 35px;
+}
+
+.sell-heading h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.sell-heading h1 span {
+    color: #60a5fa;
+}
+
+.sell-heading p {
+    color: #9ca3af;
+}
+
+.sell-form {
+    background: #1b2432;
+    border: 1px solid #2b3545;
+    border-radius: 16px;
+    padding: 35px;
+}
+
+.sell-form h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+    margin-top: 30px;
+    color: #ffffff;
+}
+
+.sell-form h2:first-child {
+    margin-top: 0;
+}
+
+.sell-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.sell-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.sell-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.sell-field input,
+.sell-field select,
+.sell-field textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    background: #10141c;
+    color: #ffffff;
+    border: 1px solid #2b3545;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    color-scheme: dark;
+}
+
+.sell-field input:focus,
+.sell-field select:focus,
+.sell-field textarea:focus {
+    border-color: #2563eb;
+}
+
+.sell-field textarea {
+    resize: vertical;
+}
+
+.sell-upload {
+    background: #10141c;
+    border: 2px dashed #35465e;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+}
+
+.sell-upload label {
+    display: block;
+    color: #60a5fa;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.sell-upload input {
+    max-width: 100%;
+    color: #ffffff;
+}
+
+.sell-upload input::file-selector-button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+#imagePreview {
+    width: 100%;
+    max-width: 400px;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin: 20px auto 0;
+}
+
+#imagePreview:not([hidden]) {
+    display: block;
+}
+
+.publish-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+.publish-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#sellMessage {
+    margin-top: 20px;
+    color: #60a5fa;
+    font-weight: 600;
+}
+
+@media (max-width: 950px) {
+    .sell-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .sell-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sell-form {
+        padding: 20px;
+    }
+
+    .sell-heading h1 {
+        font-size: 30px;
+    }
+}
