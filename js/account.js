@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Fsheh Login dhe Register
+   
     const loginLink = navLinks.querySelector('a[href="login.html"]');
     const registerLink = navLinks.querySelector('a[href="register.html"]');
 
@@ -23,17 +23,67 @@ document.addEventListener("DOMContentLoaded", function () {
         registerLink.parentElement.remove();
     }
 
-    // Shfaq emrin e përdoruesit
+    
     const accountItem = document.createElement("li");
 
     accountItem.className = "account-user";
 
     accountItem.textContent =
-        "👤 " + currentUser.firstName + " " + currentUser.lastName;
+    currentUser.firstName + " " + currentUser.lastName;
 
     navLinks.appendChild(accountItem);
+   
+let profileMenu = document.querySelector(".profile-menu");
 
-    // Krijo butonin Logout
+if (!profileMenu) {
+
+    profileMenu = document.createElement("div");
+    profileMenu.className = "profile-menu";
+
+    profileMenu.innerHTML = `
+        <button type="button" class="profile-btn"
+            id="profileBtn" aria-label="Profili">
+            👤
+        </button>
+
+        <div class="profile-dropdown" id="profileDropdown">
+
+            <a href="settings.html">⚙️ Settings</a>
+
+            <a href="searches.html">🔍 Kërkimet e mia</a>
+
+            <a href="favorites.html">❤️ Vetura favorite</a>
+
+            <a href="my-cars.html">🚗 Vetura të mia</a>
+
+        </div>
+    `;
+
+    const profileBtn = profileMenu.querySelector("#profileBtn");
+    const profileDropdown = profileMenu.querySelector("#profileDropdown");
+
+    profileBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        profileDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!profileMenu.contains(event.target)) {
+            profileDropdown.classList.remove("show");
+        }
+    });
+}
+
+const profileItem = document.createElement("li");
+
+profileItem.className = "profile-nav-item";
+
+profileItem.appendChild(profileMenu);
+
+navLinks.appendChild(profileItem);
+
+
+    
     const logoutItem = document.createElement("li");
 
     const logoutButton = document.createElement("button");
@@ -53,12 +103,12 @@ document.addEventListener("DOMContentLoaded", function () {
     logoutItem.appendChild(logoutButton);
     navLinks.appendChild(logoutItem);
 
-    // Dalja nga llogaria
+   
     logoutButton.addEventListener("click", function () {
 
         localStorage.removeItem("autosallonCurrentUser");
 
-        window.location.href = "home.html";
+        window.location.href = "Home.html";
 
     });
 
