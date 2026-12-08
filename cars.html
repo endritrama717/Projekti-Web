@@ -8,6 +8,7 @@
     <title>Veturat | AutoSallon</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body>
@@ -36,7 +37,6 @@
         </nav>
     </header>
 
-
     <main>
 
         <section class="featured-section container">
@@ -57,10 +57,7 @@
 
             </div>
 
-
-            <div class="cars-grid" id="carsGrid">
-            </div>
-
+            <div class="cars-grid" id="carsGrid"></div>
 
             <p id="noResults" hidden style="padding: 25px 0;">
                 Nuk u gjet asnjë veturë sipas kritereve të kërkimit.
@@ -72,7 +69,6 @@
         </section>
 
     </main>
-
 
     <footer class="footer">
 
@@ -92,7 +88,6 @@
 
             </div>
 
-
             <div class="footer-links">
 
                 <h3>Links</h3>
@@ -103,7 +98,6 @@
 
             </div>
 
-
             <div class="footer-links">
 
                 <h3>Account</h3>
@@ -112,7 +106,6 @@
                 <a href="register.html">Register</a>
 
             </div>
-
 
             <div class="footer-links">
 
@@ -125,7 +118,6 @@
 
         </div>
 
-
         <div class="footer-bottom">
 
             <p>
@@ -136,28 +128,142 @@
 
     </footer>
 
-
     <script src="js/main.js"></script>
     <script src="js/account.js"></script>
 
-
     <script>
+
+        const transportPrices = {
+            AL: 200,
+            MK: 150,
+            ME: 250,
+            RS: 300,
+            BA: 450,
+            BG: 400,
+            GR: 450,
+            HR: 500,
+            SI: 550,
+            HU: 550,
+            RO: 600,
+            AT: 650,
+            IT: 700,
+            SK: 700,
+            CZ: 750,
+            DE: 855,
+            PL: 900,
+            CH: 900,
+            BE: 1000,
+            NL: 1000,
+            FR: 1100,
+            LU: 1000,
+            DK: 1200,
+            SE: 1400,
+            NO: 1600,
+            FI: 1700,
+            ES: 1500,
+            PT: 1800,
+            GB: 1700,
+            IE: 1900,
+            LT: 1200,
+            LV: 1300,
+            EE: 1400,
+            TR: 900,
+            MD: 850,
+            LI: 900,
+            MC: 1200,
+            AD: 1500,
+            SM: 750,
+            VA: 750,
+            MT: 1500,
+            CY: 1800,
+            IS: 2600
+        };
 
         const defaultCars = [
 
             {
-                
-    brand: "BMW",
-    model: "Seria 3",
-    variant: "320d",
-    title: "BMW 320d",
-    year: 2019,
-    km: 145000,
-    price: 18900,
-    fuel: "Diesel",
-    image: "Home.jpg"
-},
-            
+                id: "0001",
+                brand: "BMW",
+                model: "M4",
+                variant: "Competition",
+                title: "BMW M4 Competition xDrive Cabriolet",
+                year: 2022,
+                firstRegistration: "09/2022",
+                km: 22610,
+                price: 69890,
+                country: "DE",
+                countryName: "Gjermani",
+                imported: true,
+                cubicCapacity: 2993,
+                customsRate: 0.10,
+                registrationCost: 500,
+                fuel: "Benzin",
+                engine: "3.0 L",
+                power: 510,
+                transmission: "Automatik",
+                driveType: "4x4",
+                color: "E zezë",
+                bodyType: "Cabriolet",
+                condition: "E përdorur",
+                cylinders: "6",
+                seats: "4",
+                doors: "2/3",
+                emission: "Euro 6d",
+                owners: "2",
+                interiorMaterial: "Lëkurë",
+                location: "Neuwied, Gjermani",
+                seller: "Gödner Motors GmbH",
+
+                image: "0001-1.jpg",
+
+                images: [
+                    "0001-1.jpg",
+                    "0001-2.jpg",
+                    "0001-3.jpg",
+                    "0001-4.jpg",
+                    "0001-5.jpg",
+                    "0001-6.jpg",
+                    "0001-7.jpg",
+                    "0001-8.jpg",
+                    "0001-9.jpg",
+                    "0001-10.jpg"
+                ],
+
+                equipment: [
+                    "ABS",
+                    "Apple CarPlay",
+                    "Android Auto",
+                    "Bluetooth",
+                    "Ambient Light",
+                    "Head-up Display",
+                    "Digital Cockpit",
+                    "Keyless Go",
+                    "Ulëse me ngrohje",
+                    "Ulëse elektrike",
+                    "Ulëse sportive",
+                    "Kamerë mbrapa",
+                    "Sensorë parkimi para",
+                    "Sensorë parkimi mbrapa",
+                    "Klimë automatike",
+                    "Interier lëkure"
+                ],
+
+                description: "BMW M4 Competition xDrive Cabriolet, 510 HP, automatik, 4x4.",
+
+                source: "https://suchen.mobile.de/fahrzeuge/details.html?id=45403955254112"
+            },
+
+            {
+                brand: "BMW",
+                model: "Seria 3",
+                variant: "320d",
+                title: "BMW 320d",
+                year: 2019,
+                km: 145000,
+                price: 18900,
+                fuel: "Diesel",
+                image: "Home.jpg"
+            },
 
             {
                 brand: "Mercedes-Benz",
@@ -172,35 +278,35 @@
             },
 
             {
-    brand: "Audi",
-    model: "A6",
-    variant: "3.0 TDI",
-    title: "Audi A6",
-    year: 2018,
-    km: 160000,
-    price: 21000,
-    fuel: "Diesel",
-    image: "Audi.jpg"
-},
+                brand: "Audi",
+                model: "A6",
+                variant: "3.0 TDI",
+                title: "Audi A6",
+                year: 2018,
+                km: 160000,
+                price: 21000,
+                fuel: "Diesel",
+                image: "Audi.jpg"
+            },
 
-           {
-    brand: "Volkswagen",
-    model: "Golf",
-    variant: "2.0 TDI",
-    title: "Volkswagen Golf 7",
-    year: 2017,
-    km: 178000,
-    price: 13700,
-    fuel: "Diesel",
-    image: "golf7.jpg"
-}
+            {
+                brand: "Volkswagen",
+                model: "Golf",
+                variant: "2.0 TDI",
+                title: "Volkswagen Golf 7",
+                year: 2017,
+                km: 178000,
+                price: 13700,
+                fuel: "Diesel",
+                image: "golf7.jpg"
+            }
 
         ];
-
 
         let publishedCars = [];
 
         try {
+
             const saved = JSON.parse(
                 localStorage.getItem("publishedCars") || "[]"
             );
@@ -208,21 +314,21 @@
             if (Array.isArray(saved)) {
                 publishedCars = saved;
             }
-        } catch (error) {
-            console.error("Gabim gjatë leximit të veturave:", error);
-        }
 
+        } catch (error) {
+
+            console.error("Gabim gjatë leximit të veturave:", error);
+
+        }
 
         const allCars = [
             ...defaultCars,
             ...publishedCars
         ];
 
-
         const params = new URLSearchParams(
             window.location.search
         );
-
 
         const brand = params.get("brand") || "";
         const model = params.get("model") || "";
@@ -235,31 +341,30 @@
 
         const equipmentFilters = params.getAll("equipment");
 
-const technicalKeys = [
-    "driveType",
-    "cylinders",
-    "emission",
-    "doors",
-    "seats",
-    "owners",
-    "interiorMaterial",
-    "interiorColor",
-    "sellerType"
-];
-
+        const technicalKeys = [
+            "driveType",
+            "cylinders",
+            "emission",
+            "doors",
+            "seats",
+            "owners",
+            "interiorMaterial",
+            "interiorColor",
+            "sellerType"
+        ];
 
         const filteredCars = allCars.filter(car => {
 
             return (
-                
-                technicalKeys.every(key =>
-    !params.get(key) ||
-    String(car[key]) === params.get(key)
-) &&
 
-equipmentFilters.every(item =>
-    (car.equipment || []).includes(item)
-) &&
+                technicalKeys.every(key =>
+                    !params.get(key) ||
+                    String(car[key]) === params.get(key)
+                ) &&
+
+                equipmentFilters.every(item =>
+                    (car.equipment || []).includes(item)
+                ) &&
 
                 (!brand || car.brand === brand) &&
 
@@ -278,48 +383,55 @@ equipmentFilters.every(item =>
                 (!yearTo ||
                     Number(car.year) <= Number(yearTo)) &&
 
-               
-(!km ||
-    Number(car.km) <= Number(km)) &&
+                (!km ||
+                    Number(car.km) <= Number(km)) &&
 
-(!params.get("transmission") ||
-    car.transmission === params.get("transmission")) &&
+                (!params.get("transmission") ||
+                    car.transmission === params.get("transmission")) &&
 
-(!params.get("engine") ||
-    car.engine === params.get("engine")) &&
+                (!params.get("engine") ||
+                    car.engine === params.get("engine")) &&
 
-(!params.get("power") ||
-    Number(car.power) >= Number(params.get("power"))) &&
+                (!params.get("power") ||
+                    Number(car.power) >= Number(params.get("power"))) &&
 
-(!params.get("color") ||
-    car.color === params.get("color")) &&
+                (!params.get("color") ||
+                    car.color === params.get("color")) &&
 
-(!params.get("condition") ||
-    car.condition === params.get("condition")) &&
+                (!params.get("condition") ||
+                    car.condition === params.get("condition")) &&
 
-(!params.get("customs") ||
-    car.customs === params.get("customs")) &&
+                (!params.get("customs") ||
+                    car.customs === params.get("customs")) &&
 
-(!params.get("bodyType") ||
-    car.bodyType === params.get("bodyType")) &&
+                (!params.get("bodyType") ||
+                    car.bodyType === params.get("bodyType")) &&
 
-(!params.get("location") ||
-    (car.location || "").toLowerCase().includes(
-        params.get("location").trim().toLowerCase()
-    ))
-
+                (!params.get("location") ||
+                    (car.location || "").toLowerCase().includes(
+                        params.get("location").trim().toLowerCase()
+                    ))
 
             );
 
         });
 
-
         const carsGrid = document.getElementById("carsGrid");
-
 
         function displayCars(cars) {
 
             carsGrid.innerHTML = "";
+
+            const escapeHTML = value =>
+                String(value ?? "").replace(/[&<>"']/g,
+                    char => ({
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;"
+                    })[char]
+                );
 
             cars.forEach(car => {
 
@@ -329,89 +441,682 @@ equipmentFilters.every(item =>
 
                 article.innerHTML = `
 
-                    <div class="car-image">
+                    <div class="car-list-image">
 
                         <img alt="Vetura në shitje">
 
-                        <button class="favorite-btn"
-                            aria-label="Shto në favorite">
-                            ♡
-                        </button>
+                        <div class="car-image-count">
+                            ${(car.images && car.images.length)
+                                ? car.images.length : 1} foto
+                        </div>
 
                     </div>
 
-                    <div class="car-info">
+                    <div class="car-list-content">
 
-                        <span class="car-category"></span>
+                        <div class="car-list-top">
 
-                        <h3></h3>
+                            <div class="car-list-main">
 
-                        <div class="car-details">
-                            <span></span>
-                            <span></span>
-                            <span></span>
+                                <h3 class="car-list-title"></h3>
+
+                                <div class="car-list-specs">
+
+                                    <span>
+                                        ${car.km
+                                            ? Number(car.km).toLocaleString("en-US") + " km"
+                                            : "-"}
+                                    </span>
+
+                                    <span>
+                                        ${escapeHTML(car.firstRegistration || car.year || "-")}
+                                    </span>
+
+                                    <span>
+                                        ${escapeHTML(car.power ? car.power + " HP" : "-")}
+                                    </span>
+
+                                    <span>
+                                        ${escapeHTML(car.transmission || "-")}
+                                    </span>
+
+                                    <span>
+                                        ${escapeHTML(car.fuel || "-")}
+                                    </span>
+
+                                </div>
+
+                                <div class="car-list-features">
+
+                                    ${(car.features || car.equipment || [])
+                                        .slice(0, 5)
+                                        .map(feature =>
+                                            `<span class="feature-badge">
+                                                ${escapeHTML(feature)}
+                                            </span>`
+                                        ).join("")}
+
+                                </div>
+
+                            </div>
+
+                            <div class="car-list-price-box">
+
+                                <span class="car-rks-label">
+                                    Çmimi i veturës
+                                </span>
+
+                                <strong class="car-list-price"></strong>
+
+                                <small class="car-price-note">
+                                    Paketa RKS te detajet
+                                </small>
+
+                                <button class="details-btn">
+                                    Shiko detajet
+                                </button>
+
+                            </div>
+
                         </div>
 
-                        <div class="car-bottom">
-                            <strong class="car-price"></strong>
+                        <div class="car-list-bottom">
+
+                            <div class="car-transport">
+
+                                ${escapeHTML(car.countryName || car.country || "Shteti pa emër")},
+                                transporti:
+
+                                <strong>
+                                    ${escapeHTML(
+                                        (car.transportCost ?? transportPrices[car.country]) != null
+                                        ? (car.transportCost ?? transportPrices[car.country]) + " €"
+                                        : "Pa përcaktuar"
+                                    )}
+                                </strong>
+
+                            </div>
+
+                            <div class="car-brand-line">
+
+                                ${escapeHTML(car.brand || "")}
+                                ${escapeHTML(car.model || "")}
+                                ${escapeHTML(car.variant || "")}
+
+                            </div>
+
                         </div>
 
                     </div>
 
                 `;
 
-
                 const image = article.querySelector("img");
 
-                image.src = car.image || "Home.jpg";
+                if (car.images && car.images.length > 0) {
 
-                image.alt = car.title ||
-                    car.brand + " " + car.model;
+                    image.src = car.images[0];
 
+                } else {
 
-                article.querySelector(".car-category").textContent =
-                    car.brand;
+                    image.src = car.image || "Home.jpg";
 
+                }
 
-                article.querySelector("h3").textContent =
-                    car.title || car.brand + " " + car.model;
+                image.alt =
+                    car.title || (car.brand + " " + car.model);
 
+                article.querySelector(".car-list-title").textContent =
+                    car.title || (car.brand + " " + car.model);
 
-                const details = article.querySelectorAll(
-                    ".car-details span"
-                );
-
-
-                details[0].textContent = car.year;
-
-
-                details[1].textContent =
-                    Number(car.km).toLocaleString("en-US") + " km";
-
-
-                details[2].textContent = car.fuel;
-
-
-                article.querySelector(".car-price").textContent =
+                article.querySelector(".car-list-price").textContent =
                     Number(car.price).toLocaleString("en-US") + " €";
 
+                image.style.cursor = "pointer";
+
+                image.onclick = () => showCar(car);
+
+                article.querySelector("h3").style.cursor = "pointer";
+
+                article.querySelector("h3").onclick =
+                    () => showCar(car);
+
+                article.querySelector(".details-btn").onclick =
+                    () => showCar(car);
 
                 carsGrid.appendChild(article);
 
             });
 
-
             document.getElementById("searchResultCount").textContent =
                 "Veturat e gjetura: " + cars.length;
-
 
             document.getElementById("noResults").hidden =
                 cars.length !== 0;
 
         }
 
-
         displayCars(filteredCars);
+
+    </script>
+
+    <dialog id="carModal">
+
+        <button onclick="document.getElementById('carModal').close()"
+            style="
+                float: right;
+                border: none;
+                background: transparent;
+                color: white;
+                font-size: 30px;
+            ">
+            &times;
+        </button>
+
+        <h2 id="modalTitle"></h2>
+
+        <img id="modalImage" style="
+            width: 100%;
+            height: 380px;
+            object-fit: contain;
+            margin-top: 20px;
+        ">
+
+        <div style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+        ">
+
+            <button class="btn btn-primary"
+                onclick="changePhoto(-1)">
+                ❮
+            </button>
+
+            <span id="photoCount"></span>
+
+            <button class="btn btn-primary"
+                onclick="changePhoto(1)">
+                ❯
+            </button>
+
+        </div>
+
+        <h2 id="modalPrice" style="
+            color: #60a5fa;
+            margin-bottom: 20px;
+        "></h2>
+
+        <div id="carQuickSpecs"></div>
+
+        <div id="rksCalculator"></div>
+
+        <h3>Të dhënat teknike</h3>
+
+        <div id="modalDetails"></div>
+
+        <h3 style="margin-top: 25px;">Pajisjet</h3>
+
+        <div id="modalEquipment"></div>
+
+        <h3 style="margin-top: 25px;">Përshkrimi</h3>
+
+        <p id="modalDescription"></p>
+
+    </dialog>
+
+    <style>
+
+        #carModal::backdrop {
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+        }
+
+        #modalDetails p {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #35465e;
+        }
+
+        #modalEquipment {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        #modalDescription {
+            margin: 15px 0;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 600px) {
+
+            #modalImage {
+                height: 220px !important;
+            }
+
+            #modalEquipment {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+    <script>
+
+        let carPhotos = [];
+        let currentPhoto = 0;
+
+        function showCar(car) {
+
+            carPhotos = car.images?.length
+                ? car.images
+                : [car.image || "Home.jpg"];
+
+            currentPhoto = 0;
+
+            document.getElementById("modalTitle").textContent =
+                car.title || car.brand + " " + car.model;
+
+            document.getElementById("modalPrice").textContent =
+                Number(car.price).toLocaleString("en-US") + " €";
+
+            const quickSpecs = [
+
+                ["speedometer", "Kilometrat",
+                    car.km != null
+                    ? Number(car.km).toLocaleString("en-US") + " km"
+                    : null],
+
+                ["speedometer2", "Fuqia",
+                    car.power ? car.power + " HP" : null],
+
+                ["fuel-pump", "Karburanti", car.fuel],
+
+                ["gear", "Transmisioni", car.transmission],
+
+                ["calendar-check", "Regjistrimi i parë",
+                    car.firstRegistration || car.year],
+
+                ["person", "Pronarët", car.owners]
+
+            ];
+
+            const quickContainer =
+                document.getElementById("carQuickSpecs");
+
+            quickContainer.innerHTML = "";
+
+            quickSpecs.forEach(([icon, label, value]) => {
+
+                if (value == null || value === "") return;
+
+                const item = document.createElement("div");
+
+                item.className = "quick-spec";
+
+                const symbol = document.createElement("i");
+
+                symbol.className = "bi bi-" + icon + " quick-icon";
+
+                const info = document.createElement("div");
+
+                const name = document.createElement("small");
+
+                name.textContent = label;
+
+                const data = document.createElement("strong");
+
+                data.textContent = value;
+
+                info.append(name, data);
+
+                item.append(symbol, info);
+
+                quickContainer.appendChild(item);
+
+            });
+
+            const carPrice = Number(car.price);
+
+            const transport = car.transportCost ??
+                transportPrices[car.country] ?? null;
+
+            const registration = car.registrationCost ?? 500;
+
+            const rate = car.customsRate ?? 0.10;
+
+            const age =
+                new Date().getFullYear() - Number(car.year);
+
+            const cc = Number(car.cubicCapacity);
+
+            const fuelType =
+                String(car.fuel || "").toLowerCase();
+
+            let excise = car.excise ?? null;
+
+            if (
+                excise === null &&
+                age >= 1 &&
+                age <= 10 &&
+                cc > 0 &&
+                ["benzin", "diesel", "dizel", "naftë"].includes(fuelType)
+            ) {
+
+                if (cc <= 2000) {
+
+                    excise = age <= 8 ? 400 :
+                             age === 9 ? 600 : 700;
+
+                } else if (cc <= 3000) {
+
+                    excise = age <= 8 ? 400 :
+                             age === 9 ? 600 : 800;
+
+                } else {
+
+                    excise = age <= 8 ? 1000 :
+                             age === 9 ? 1500 : 1800;
+
+                }
+
+            }
+
+            const canCalculate =
+                car.imported === true &&
+                car.customs !== "E doganuar" &&
+                transport !== null &&
+                excise !== null &&
+                age >= 0 &&
+                age <= 10 &&
+                Number.isFinite(carPrice);
+
+            const customsValue =
+                carPrice + Number(transport);
+
+            const customs = customsValue * rate;
+
+            const vat = (
+                customsValue + customs + Number(excise)
+            ) * 0.18;
+
+            const totalRKS =
+                carPrice +
+                Number(transport) +
+                customs +
+                Number(excise) +
+                vat +
+                registration;
+
+            const euro = n =>
+                Number(n).toLocaleString("en-US", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }) + " €";
+
+            const calculator =
+                document.getElementById("rksCalculator");
+
+            calculator.innerHTML = `
+
+                <h2>Zgjedhe mënyrën e blerjes</h2>
+
+                <label class="purchase-option">
+
+                    <input type="radio"
+                        name="purchaseType"
+                        value="car"
+                        checked>
+
+                    <div>
+
+                        <strong>Vetëm vetura</strong>
+
+                        <small>Pa transport dhe doganim</small>
+
+                    </div>
+
+                    <b>${euro(carPrice)}</b>
+
+                </label>
+
+                <label class="purchase-option">
+
+                    <input type="radio"
+                        name="purchaseType"
+                        value="full"
+                        ${canCalculate ? "" : "disabled"}>
+
+                    <div>
+
+                        <strong>Komplet deri në tabela RKS</strong>
+
+                        <small>
+                            Transport, doganim dhe regjistrim
+                        </small>
+
+                    </div>
+
+                    <b>
+                        ${canCalculate
+                            ? euro(totalRKS)
+                            : "Pa përcaktuar"}
+                    </b>
+
+                </label>
+
+                <div id="fullCosts" hidden>
+
+                    <div class="cost-row">
+
+                        <span>Çmimi i veturës</span>
+
+                        <strong>${euro(carPrice)}</strong>
+
+                    </div>
+
+                    <div class="cost-row">
+
+                        <span>Transporti</span>
+
+                        <strong>${euro(transport)}</strong>
+
+                    </div>
+
+                    <div class="cost-row">
+
+                        <span>Dogana (${rate * 100}%)</span>
+
+                        <strong>${euro(customs)}</strong>
+
+                    </div>
+
+                    <div class="cost-row">
+
+                        <span>Akciza</span>
+
+                        <strong>${euro(excise)}</strong>
+
+                    </div>
+
+                    <div class="cost-row">
+
+                        <span>TVSH (18%)</span>
+
+                        <strong>${euro(vat)}</strong>
+
+                    </div>
+
+                    <div class="cost-row">
+
+                        <span>Homologimi, sigurimi dhe regjistrimi</span>
+
+                        <strong>${euro(registration)}</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="cost-total">
+
+                    <span>Çmimi total</span>
+
+                    <strong id="finalPrice">
+                        ${euro(carPrice)}
+                    </strong>
+
+                </div>
+
+                <small class="calculator-note">
+
+                    ${canCalculate
+                        ? "Kalkulim orientues deri në tabela RKS."
+                        : "Paketa RKS nuk është përcaktuar për këtë veturë."}
+
+                </small>
+
+            `;
+
+            calculator.querySelectorAll(
+                'input[name="purchaseType"]'
+            ).forEach(input => {
+
+                input.addEventListener("change", function () {
+
+                    const full =
+                        this.value === "full" && canCalculate;
+
+                    document.getElementById("fullCosts").hidden =
+                        !full;
+
+                    document.getElementById("finalPrice").textContent =
+                        euro(full ? totalRKS : carPrice);
+
+                });
+
+            });
+
+            const fields = [
+
+                ["Marka", car.brand],
+
+                ["Modeli", car.model],
+
+                ["Varianti", car.variant],
+
+                ["Viti", car.year],
+
+                ["Kilometrat",
+                    car.km != null ? car.km + " km" : ""],
+
+                ["Karburanti", car.fuel],
+
+                ["Motori", car.engine],
+
+                ["Fuqia",
+                    car.power ? car.power + " HP" : ""],
+
+                ["Transmisioni", car.transmission],
+
+                ["Tërheqja", car.driveType],
+
+                ["Ngjyra", car.color],
+
+                ["Tipi", car.bodyType],
+
+                ["Cilindrat", car.cylinders],
+
+                ["Dyert", car.doors],
+
+                ["Ulëset", car.seats],
+
+                ["Standardi Euro", car.emission],
+
+                ["Pronarët", car.owners],
+
+                ["Interieri", car.interiorMaterial],
+
+                ["Gjendja", car.condition],
+
+                ["Doganimi", car.customs],
+
+                ["Lokacioni", car.location],
+
+                ["Shitësi", car.seller],
+
+                ["Telefoni", car.phone]
+
+            ];
+
+            const details =
+                document.getElementById("modalDetails");
+
+            details.innerHTML = "";
+
+            fields.forEach(([label, value]) => {
+
+                if (value == null || value === "") return;
+
+                const row = document.createElement("p");
+
+                const name = document.createElement("span");
+
+                name.textContent = label;
+
+                const data = document.createElement("strong");
+
+                data.textContent = value;
+
+                row.append(name, data);
+
+                details.appendChild(row);
+
+            });
+
+            const equipment =
+                document.getElementById("modalEquipment");
+
+            equipment.innerHTML = "";
+
+            (car.equipment || []).forEach(item => {
+
+                const p = document.createElement("p");
+
+                p.textContent = "✓ " + item;
+
+                equipment.appendChild(p);
+
+            });
+
+            document.getElementById("modalDescription").textContent =
+                car.description || "Nuk ka përshkrim shtesë.";
+
+            changePhoto(0);
+
+            document.getElementById("carModal").showModal();
+
+        }
+
+        function changePhoto(direction) {
+
+            if (!carPhotos.length) return;
+
+            currentPhoto =
+                (currentPhoto + direction + carPhotos.length)
+                % carPhotos.length;
+
+            document.getElementById("modalImage").src =
+                carPhotos[currentPhoto];
+
+            document.getElementById("photoCount").textContent =
+                (currentPhoto + 1) + " / " + carPhotos.length;
+
+        }
 
     </script>
 
