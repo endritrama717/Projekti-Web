@@ -1360,13 +1360,11 @@ button {
     display: none !important;
 }
 
-/*----------------
 
-/* PROFILE MENU */
 
 .profile-menu {
     position: relative;
-    margin-left: 20px;
+    margin-left: 0;
 }
 
 .profile-btn {
@@ -1476,4 +1474,20 @@ button {
     .account-item {
         flex-wrap: wrap;
     }
+}
+.profile-nav-item {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    margin-left: auto;
+}
+
+.account-user {
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+.profile-dropdown.show {
+    display: block;
 }
